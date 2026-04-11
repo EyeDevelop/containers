@@ -1,0 +1,14 @@
+FROM docker.io/library/alpine:3.23
+
+RUN apk add --no-cache --update postfix cyrus-sasl ca-certificates bash && \
+    apk add --no-cache --update musl musl-utils icu && \
+    ( rm -rf /tmp/* || true ) && ( rm -rf /var/cache/apk/* || true )
+
+VOLUME ["/var/spool/postfix", "/config"]
+
+EXPOSE 25
+EXPOSE 465
+EXPOSE 587
+
+COPY docker-entrypoint.sh /
+ENTRYPOINT ["/docker-entrypoint.sh"]
