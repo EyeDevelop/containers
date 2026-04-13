@@ -1,0 +1,17 @@
+FROM docker.io/library/alpine:3.23
+
+ENV DKIM_PORT 8891
+ENV DOMAINS ""
+ENV REPORT_ADDRESS ""
+
+RUN apk add --no-cache --update opendkim opendkim-utils ca-certificates bash && \
+    apk add --no-cache --update musl musl-utils icu && \
+    ( rm -rf /tmp/* || true ) && ( rm -rf /var/cache/apk/* || true )
+
+VOLUME ["/data"]
+
+EXPOSE 8891
+
+COPY opendkim.conf /etc/opendkim/opendkim.conf
+COPY docker-entrypoint.sh /
+ENTRYPOINT ["/docker-entrypoint.sh"]

@@ -1,0 +1,14 @@
+FROM docker.io/library/alpine:3.23
+
+ENV DMARC_PORT 8893
+ENV DMARC_HOSTNAME ""
+
+RUN apk add --no-cache --update opendmarc ca-certificates bash && \
+    apk add --no-cache --update musl musl-utils icu && \
+    ( rm -rf /tmp/* || true ) && ( rm -rf /var/cache/apk/* || true )
+
+EXPOSE 8893
+
+COPY opendmarc.conf /etc/opendmarc/opendmarc.conf
+COPY docker-entrypoint.sh /
+ENTRYPOINT ["/docker-entrypoint.sh"]
